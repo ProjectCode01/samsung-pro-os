@@ -22,7 +22,7 @@ jobs:
       - name: Install archiso, ImageMagick, and CachyOS v3 keyrings
         run: |
           pacman-key --init
-          pacman -Sy --noconfirm archlinux-keyring archiso git curl imagemagick
+          pacman -Sy --noconfirm archlinux-keyring archiso git curl imagemagick ttf-dejavu
           pacman-key --recv-keys F3B607488DB35A47 --keyserver keyserver.ubuntu.com
           pacman-key --lsign-key F3B607488DB35A47
           REPO_URL="https://mirror.cachyos.org/repo/x86_64/cachyos"
@@ -44,7 +44,7 @@ jobs:
               /tmp/profile/airootfs/usr/share/backgrounds/sali-wallpaper.png
           fi
           if [ ! -f /tmp/profile/airootfs/usr/share/plymouth/themes/sali-os/logo.png ]; then
-            magick -size 420x120 xc:none -fill '#ffffff' -gravity center -pointsize 56 \
+            magick -size 420x120 xc:none -fill '#ffffff' -gravity center -font DejaVu-Sans-Bold -pointsize 56 \
               -annotate 0 'Sali OS' /tmp/profile/airootfs/usr/share/plymouth/themes/sali-os/logo.png
           fi
 
