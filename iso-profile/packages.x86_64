@@ -27,7 +27,7 @@ plank
 picom
 touchegg
 xdotool
-foot
+xfce4-terminal
 pcmanfm-qt
 falkon
 brightnessctl
@@ -44,3 +44,5 @@ cachyos-mirrorlist
 cachyos-v3-mirrorlist
 dosfstools
 sof-firmware
+arc-gtk-theme
+dconf

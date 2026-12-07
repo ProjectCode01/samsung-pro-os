@@ -14,5 +14,13 @@ touchegg --daemon &
 touchegg &
 nm-applet &
 blueman-applet &
-(sleep 2 && plank) &
+(
+  sleep 2
+  gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme "SaliGlass"
+  gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ icon-size 36
+  gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ zoom-enabled true
+  gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ zoom-percent 130
+  gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ hide-mode "intelligent"
+  plank
+) &
 exec startxfce4

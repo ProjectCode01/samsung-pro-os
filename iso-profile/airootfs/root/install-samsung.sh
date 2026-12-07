@@ -37,7 +37,7 @@ mount "${DISK}p1" /mnt/boot
 pacstrap -K /mnt base linux-cachyos linux-cachyos-headers linux-firmware sof-firmware dosfstools intel-ucode \
   mesa vulkan-intel intel-media-driver thermald zram-generator btrfs-progs \
   networkmanager bluez bluez-utils sudo plymouth hyprland xdg-desktop-portal-hyprland \
-  waybar swaync fuzzel foot pcmanfm-qt falkon brightnessctl swaybg gamemode gamescope \
+  waybar swaync fuzzel xfce4-terminal pcmanfm-qt falkon brightnessctl swaybg gamemode gamescope \
   podman distrobox pipewire pipewire-pulse wireplumber ttf-jetbrains-mono-nerd
 
 genfstab -U /mnt >> /mnt/etc/fstab
