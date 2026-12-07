@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Kali Linux
+Comment=Launch Kali Security Environment
+Exec=foot -e kali-init
+Icon=utilities-terminal
+Terminal=false
+Type=Application
+Categories=System;Security;
