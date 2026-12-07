@@ -1,0 +1,10 @@
+[Unit]
+Description=Create live sali user before autologin
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c 'id -u sali >/dev/null 2>&1 || useradd -m -G wheel,video,audio,input,render -s /bin/bash sali; echo "sali:sali" | chpasswd; echo "root:sali" | chpasswd'
+
+[Install]
+WantedBy=multi-user.target

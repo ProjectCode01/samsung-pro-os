@@ -1,3 +1,3 @@
 if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-    exec Hyprland
+    Hyprland > /tmp/hyprland.log 2>&1
 fi
