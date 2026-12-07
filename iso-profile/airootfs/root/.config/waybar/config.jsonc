@@ -1,0 +1,21 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "margin-bottom": 10,
+  "margin-left": 180,
+  "margin-right": 180,
+  "height": 44,
+  "spacing": 12,
+  "modules-left": ["custom/launcher", "custom/terminal", "custom/files", "custom/browser"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["network", "pulseaudio", "battery", "clock"],
+  "custom/launcher": { "format": "󰀻", "on-click": "fuzzel", "tooltip": false },
+  "custom/terminal": { "format": "", "on-click": "foot", "tooltip": false },
+  "custom/files": { "format": "", "on-click": "pcmanfm-qt", "tooltip": false },
+  "custom/browser": { "format": "", "on-click": "falkon", "tooltip": false },
+  "hyprland/workspaces": { "format": "{icon}", "on-click": "activate" },
+  "network": { "format-wifi": "  {essid}", "format-disconnected": "󰖪" },
+  "pulseaudio": { "format": "  {volume}%", "format-muted": "󰝟" },
+  "battery": { "format": "  {capacity}%" },
+  "clock": { "format": "{:%I:%M %p}" }
+}
