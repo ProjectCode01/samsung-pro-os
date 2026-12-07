@@ -1,0 +1,10 @@
+[Unit]
+Description=Zig System Resource Governor
+After=local-fs.target
+
+[Service]
+ExecStart=/usr/local/bin/sysgovd
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Sali OS
+Description=Minimal Sali OS Boot Splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/sali-os
+ScriptFile=/usr/share/plymouth/themes/sali-os/sali-os.script

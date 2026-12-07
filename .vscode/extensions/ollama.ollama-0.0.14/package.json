@@ -1,0 +1,136 @@
+{
+	"name": "ollama",
+	"displayName": "Ollama",
+	"description": "Ollama language model provider for VS Code.",
+	"publisher": "Ollama",
+	"version": "0.0.14",
+	"icon": "images/icon.png",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ollama/ollama-vscode.git"
+	},
+	"engines": {
+		"vscode": "^1.127.0"
+	},
+	"categories": [
+		"AI"
+	],
+	"keywords": [
+		"ollama",
+		"gemma",
+		"kimi-k3",
+		"glm-5.2",
+		"copilot",
+		"agent"
+	],
+	"activationEvents": [
+		"onStartupFinished",
+		"onLanguageModelChatProvider:ollama-models"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"languageModelChatProviders": [
+			{
+				"vendor": "ollama-models",
+				"displayName": "Ollama",
+				"configuration": {
+					"type": "object",
+					"properties": {
+						"url": {
+							"type": "string",
+							"title": "Ollama URL",
+							"default": "http://127.0.0.1:11434",
+							"description": "Base URL for the Ollama server."
+						},
+						"models": {
+							"type": "array",
+							"title": "Models",
+							"description": "Optional model names to expose from this Ollama server. When omitted, all /api/tags models are exposed.",
+							"items": {
+								"type": "string"
+							}
+						},
+						"headers": {
+							"type": "object",
+							"title": "Headers",
+							"default": {},
+							"description": "Additional HTTP headers to include with Ollama model discovery and chat requests.",
+							"additionalProperties": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			}
+		],
+		"configuration": [
+			{
+				"title": "Ollama",
+				"properties": {
+					"ollama.endpoint": {
+						"type": "string",
+						"default": "http://127.0.0.1:11434",
+						"description": "Base URL for the Ollama server. Provider configuration from VS Code takes precedence when present."
+					},
+					"ollama.headers": {
+						"type": "object",
+						"default": {},
+						"description": "Additional HTTP headers to include with Ollama model discovery and chat requests.",
+						"additionalProperties": {
+							"type": "string"
+						}
+					},
+					"ollama.thinkingLevels": {
+						"type": "object",
+						"default": {},
+						"markdownDescription": "Thinking effort overrides by exact Ollama model name, including its tag (for example, `gpt-oss:20b`: `\"low\"`). Values must be supported by that model: a named effort or a boolean to enable/disable thinking. Unset or unsupported values use the server default. Changes apply to the next request.",
+						"additionalProperties": {
+							"type": [
+								"string",
+								"boolean"
+							]
+						}
+					},
+					"ollama.inferenceTimeoutMinutes": {
+						"type": "integer",
+						"default": 10,
+						"minimum": 1,
+						"maximum": 60,
+						"description": "Maximum time to wait for Ollama to begin an inference response. Enter a whole number from 1 to 60 minutes. Cancelling Chat still stops the request immediately."
+					}
+				}
+			}
+		],
+		"commands": [
+			{
+				"command": "ollama.refreshModels",
+				"title": "Ollama: Refresh Models"
+			},
+			{
+				"command": "ollama.diagnoseModels",
+				"title": "Ollama: Diagnose Models"
+			}
+		]
+	},
+	"scripts": {
+		"compile": "tsc -p ./",
+		"test": "npm run compile && node --test",
+		"vscode:prepublish": "npm run compile",
+		"watch": "tsc -watch -p ./"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"@types/vscode": "^1.120.0",
+		"typescript": "^5.8.0"
+	},
+	"dependencies": {
+		"ollama": "^0.6.3",
+		"undici": "^7.28.0"
+	},
+	"__metadata": {
+		"installedTimestamp": 1796411475186,
+		"targetPlatform": "undefined",
+		"size": 1990468
+	}
+}

@@ -1,0 +1,5 @@
+NAME="Sali OS"
+PRETTY_NAME="Sali OS 1.0 (Whiskey Lake Edition)"
+ID=salios
+ID_LIKE=arch
+BUILD_ID=rolling

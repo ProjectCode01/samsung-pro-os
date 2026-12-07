@@ -1,0 +1,5 @@
+.toolchain/
+.zig-cache/
+zig-out/
+.DS_Store
+*.iso

@@ -1,0 +1,6 @@
+{
+  "zig.path": "${workspaceFolder}/.toolchain/zig",
+  "terminal.integrated.env.osx": {
+    "PATH": "${workspaceFolder}/.toolchain:${env:PATH}"
+  }
+}

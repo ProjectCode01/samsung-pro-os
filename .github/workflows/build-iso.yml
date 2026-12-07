@@ -1,0 +1,63 @@
+name: Build Sali OS Custom ISO
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install archiso, ImageMagick, and CachyOS v3 keyrings
+        run: |
+          pacman-key --init
+          pacman -Sy --noconfirm archlinux-keyring archiso git curl imagemagick
+          pacman-key --recv-keys F3B607488DB35A47 --keyserver keyserver.ubuntu.com
+          pacman-key --lsign-key F3B607488DB35A47
+          REPO_URL="https://mirror.cachyos.org/repo/x86_64/cachyos"
+          for pkg in cachyos-keyring cachyos-mirrorlist cachyos-v3-mirrorlist; do
+            FILE=$(curl -s "$REPO_URL/" | grep -oE "${pkg}-[0-9a-zA-Z.:_-]+-any\.pkg\.tar\.zst" | head -n 1)
+            pacman -U --noconfirm "$REPO_URL/$FILE"
+          done
+
+      - name: Assemble Sali OS profile and strip Arch/CachyOS branding
+        run: |
+          mkdir -p /tmp/profile /tmp/work /tmp/out
+          cp -r /usr/share/archiso/configs/releng/* /tmp/profile/
+          cp -r ./iso-profile/* /tmp/profile/
+
+          # Generate default Sali OS dark-glass wallpaper & boot logo if user hasn't added custom PNGs
+          if [ ! -f /tmp/profile/airootfs/usr/share/backgrounds/sali-wallpaper.png ]; then
+            magick -size 1920x1080 gradient:'#0f172a-#020617' \
+              /tmp/profile/airootfs/usr/share/backgrounds/sali-wallpaper.png
+          fi
+          if [ ! -f /tmp/profile/airootfs/usr/share/plymouth/themes/sali-os/logo.png ]; then
+            magick -size 420x120 xc:none -fill '#ffffff' -gravity center -pointsize 56 \
+              -annotate 0 'Sali OS' /tmp/profile/airootfs/usr/share/plymouth/themes/sali-os/logo.png
+          fi
+
+          # Replace all Arch Linux UEFI boot menu titles with Sali OS and enable quiet splash
+          find /tmp/profile/efiboot -type f -name '*.conf' -exec sed -i \
+            -e 's/Arch Linux/Sali OS/g' \
+            -e 's/vmlinuz-linux/vmlinuz-linux-cachyos/g' -e 's/initramfs-linux.img/initramfs-linux-cachyos.img/g' \
+            -e '/^options / s/$/ quiet splash/' {} +
+
+          mkarchiso -v -w /tmp/work -o /tmp/out /tmp/profile
+
+      - name: Publish Sali OS ISO to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: Sali OS (Latest ISO)
+          files: /tmp/out/*.iso

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+if ! distrobox list | grep -q "kali-box"; then
+    echo "Creating Kali Linux container (kali-box)..."
+    distrobox create --name kali-box --image docker.io/kalilinux/kali-rolling --yes
+fi
+exec distrobox enter kali-box

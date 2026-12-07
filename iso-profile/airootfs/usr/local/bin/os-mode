@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+case "$1" in
+  gaming)
+    hyprctl --batch "keyword decoration:blur:enabled false; keyword animations:enabled false"
+    sudo /usr/local/bin/sysgovd gaming
+    ;;
+  desktop)
+    hyprctl --batch "keyword decoration:blur:enabled true; keyword animations:enabled true"
+    sudo /usr/local/bin/sysgovd desktop
+    ;;
+  audio-off)
+    systemctl --user stop pipewire.socket pipewire-pulse.socket wireplumber.service pipewire.service
+    ;;
+  audio-on)
+    systemctl --user start pipewire.socket pipewire-pulse.socket wireplumber.service pipewire.service
+    ;;
+esac

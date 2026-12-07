@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec quickshell -p /usr/share/sali-os/settings.qml

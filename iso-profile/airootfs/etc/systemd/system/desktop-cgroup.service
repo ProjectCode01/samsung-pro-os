@@ -1,0 +1,11 @@
+[Unit]
+Description=Create desktop-ui cgroup for Gaming Mode freezing
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/mkdir -p /sys/fs/cgroup/desktop-ui
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
