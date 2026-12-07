@@ -36,6 +36,7 @@ jobs:
           mkdir -p /tmp/profile /tmp/work /tmp/out
           cp -r /usr/share/archiso/configs/releng/* /tmp/profile/
           cp -r ./iso-profile/* /tmp/profile/
+          mkdir -p /tmp/profile/airootfs/usr/share/backgrounds /tmp/profile/airootfs/usr/share/plymouth/themes/sali-os
 
           # Generate default Sali OS dark-glass wallpaper & boot logo if user hasn't added custom PNGs
           if [ ! -f /tmp/profile/airootfs/usr/share/backgrounds/sali-wallpaper.png ]; then
