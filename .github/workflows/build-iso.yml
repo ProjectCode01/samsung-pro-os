@@ -41,7 +41,6 @@ jobs:
           cp -r /usr/share/archiso/configs/releng/* /tmp/profile/
           cp -r ./iso-profile/* /tmp/profile/
           mkdir -p /tmp/profile/airootfs/usr/share/backgrounds /tmp/profile/airootfs/usr/share/plymouth/themes/sali-os
-
           # Generate default Sali OS dark-glass wallpaper & boot logo if user hasn't added custom PNGs
           if [ ! -f /tmp/profile/airootfs/usr/share/backgrounds/sali-wallpaper.png ]; then
             magick -size 1920x1080 gradient:'#0f172a-#020617' \
@@ -51,13 +50,11 @@ jobs:
             magick -size 420x120 xc:none -fill '#ffffff' -gravity center -font DejaVu-Sans-Bold -pointsize 56 \
               -annotate 0 'Sali OS' /tmp/profile/airootfs/usr/share/plymouth/themes/sali-os/logo.png
           fi
-
           # Replace all Arch Linux UEFI boot menu titles with Sali OS and enable quiet splash
           find /tmp/profile/efiboot -type f -name '*.conf' -exec sed -i \
             -e 's/Arch Linux/Sali OS/g' \
             -e 's/vmlinuz-linux/vmlinuz-linux-cachyos/g' -e 's/initramfs-linux.img/initramfs-linux-cachyos.img/g' \
             -e '/^options / s/$/ quiet splash/' {} +
-
           mkarchiso -v -w /tmp/work -o /tmp/out /tmp/profile
 
       - name: Publish Sali OS ISO to GitHub Release
